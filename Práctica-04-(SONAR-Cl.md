@@ -28,7 +28,7 @@ correcciones realizadas.
 ### A. Corrección de idUser a id_user
 
 #### Caso 1: get_user_plays
-
+* Error:
 ``` python
 def get_user_plays(idUser): 
     cur.execute(
@@ -36,7 +36,7 @@ def get_user_plays(idUser):
         (idUser,)
     )
 ```
-
+* Solución:
 ``` python
 def get_user_plays(id_user): 
     cur.execute(
@@ -46,12 +46,12 @@ def get_user_plays(id_user):
 ```
 
 #### Caso 2: get_user_likes
-
+* Error:
 ``` python
 def get_user_likes(idUser): 
     cur.execute("SELECT track_id, timestamp FROM likes WHERE user_id = %s", (idUser,))
 ```
-
+* Solución:
 ``` python
 def get_user_likes(id_user): 
     cur.execute("SELECT track_id, timestamp FROM likes WHERE user_id = %s", (id_user,))
@@ -60,14 +60,14 @@ def get_user_likes(id_user):
 ### B. Corrección de idArtist a id_artist
 
 #### Caso 3: get_artist_plays
-
+* Error:
 ``` python
 def get_artist_plays(idArtist):
     tracks_data = _fetch_from_content(f"/artists/{idArtist}/tracks")
     if not track_ids:
         return [{"artist_id": idArtist, "total_plays": 0}]
 ```
-
+* Solución:
 ``` python
 def get_artist_plays(id_artist):
     tracks_data = _fetch_from_content(f"/artists/{id_artist}/tracks")
@@ -78,24 +78,24 @@ def get_artist_plays(id_artist):
 ### C. Corrección de idTrack a id_track
 
 #### Caso 4: get_track_plays
-
+* Error:
 ``` python
 def get_track_plays(idTrack):
     cur.execute("SELECT COUNT(*) FROM plays WHERE track_id = %s", (idTrack,))
 ```
-
+* Solución:
 ``` python
 def get_track_plays(id_track):
     cur.execute("SELECT COUNT(*) FROM plays WHERE track_id = %s", (id_track,))
 ```
 
 #### Caso 5: get_track_likes
-
+* Error:
 ``` python
 def get_track_likes(idTrack):
     cur.execute("SELECT COUNT(*) FROM likes WHERE track_id = %s", (idTrack,))
 ```
-
+* Solución:
 ``` python
 def get_track_likes(id_track):
     cur.execute("SELECT COUNT(*) FROM likes WHERE track_id = %s", (id_track,))
@@ -111,31 +111,31 @@ añadían ruido.
 <img width="1326" height="175" alt="Captura de pantalla 2025-12-07 043349" src="https://github.com/user-attachments/assets/9f4f5ee3-d7fd-44a8-bdfb-d4acbd9189ac" />
 
 ### Caso 1
-
+* Error:
 ``` python
 print(f"--> [DEBUG] No hay canciones recientes.")
 ```
-
+* Solución:
 ``` python
 print("--> [DEBUG] No hay canciones recientes.")
 ```
 
 ### Caso 2
-
+* Error:
 ``` python
 print(f"--> [DEBUG] No se pudo determinar género.")
 ```
-
+* Solución:
 ``` python
 print("--> [DEBUG] No se pudo determinar género.")
 ```
 
 ### Caso 3
-
+* Error:
 ``` python
 print(f"--> [DEBUG] No se encontraron coincidencias por likes (o no hay suficientes datos).")
 ```
-
+* Solución:
 ``` python
 print("--> [DEBUG] No se encontraron coincidencias por likes (o no hay suficientes datos).")
 ```
